@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Clock, Mail, MessageCircle, Phone, Wrench } from "
 import { useState } from "react";
 import { Footer } from "./Story";
 import { Nav } from "./Intro";
-import { Label, Lines, Photo, Reveal } from "./ui";
+import { Label, Lines, Photo, Reveal, HOME } from "./ui";
 import { Faq, SectionHead, wrap } from "./Sub";
 
 const topics = ["A new heat pump", "My existing install", "A grant question", "Something else"];
@@ -50,7 +50,7 @@ export function ContactPage() {
 
   return (
     <>
-      <Nav home="index.html" />
+      <Nav home={HOME} />
       <main>
         {/* Hero with ways to reach us */}
         <section className="relative overflow-hidden pb-16 pt-32 lg:pb-24 lg:pt-40">
@@ -73,7 +73,7 @@ export function ContactPage() {
               {[
                 { icon: Phone, k: "Call us", v: "0121 000 0000", d: "Monday to Saturday, 8am to 6pm", href: "tel:01210000000" },
                 { icon: Mail, k: "Email", v: "hello@ambre.example", d: "We reply the same working day", href: "mailto:hello@ambre.example" },
-                { icon: MessageCircle, k: "Already a customer?", v: "Text your engineer", d: "Their number is in your ambre app", href: "index.html#care" },
+                { icon: MessageCircle, k: "Already a customer?", v: "Text your engineer", d: "Their number is in your ambre app", href: HOME + "#care" },
               ].map(({ icon: Icon, k, v, d, href }, i) => (
                 <Reveal key={k} delay={0.1 + i * 0.07}>
                   <a href={href} className="group flex h-full flex-col gap-10 rounded-[24px] border border-line bg-ink-2 p-6 transition hover:border-amber/60 lg:p-8">
@@ -242,7 +242,7 @@ export function ContactPage() {
           />
         </section>
       </main>
-      <Footer home="index.html" />
+      <Footer home={HOME} />
     </>
   );
 }

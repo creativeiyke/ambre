@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { ArrowUpRight, Menu, Thermometer, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { AmbreMark, Lines, Photo } from "./ui";
+import { AmbreMark, Lines, Photo, page } from "./ui";
 
 export function Loader() {
   const reduce = useReducedMotion();
@@ -211,7 +211,7 @@ export function Hero() {
             </div>
           </motion.div>
           <motion.a
-            href="ambre-one.html"
+            href={page("ambre-one")}
             initial={reduce ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 3.1, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}

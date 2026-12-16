@@ -5,7 +5,7 @@ import { Droplets, Gauge, Leaf, MapPin, Moon, Ruler, ShieldCheck, Smartphone, Sn
 import { useRef, useState } from "react";
 import { Footer } from "./Story";
 import { Nav } from "./Intro";
-import { CountUp, Label, Lines, Photo, Reveal } from "./ui";
+import { CountUp, Label, Lines, Photo, Reveal, HOME } from "./ui";
 import { CtaBand, Ghost, PageHero, Pill, SectionHead, wrap } from "./Sub";
 
 const figures = [
@@ -48,7 +48,7 @@ export function AmbreOnePage() {
 
   return (
     <>
-      <Nav home="index.html" />
+      <Nav home={HOME} />
       <main>
         <PageHero
           n="—"
@@ -59,7 +59,7 @@ export function AmbreOnePage() {
           alt="The Ambre One heat pump standing in front of a red brick wall"
         >
           <div className="flex flex-wrap gap-3">
-            <Pill href="index.html#check">Check your home</Pill>
+            <Pill href={HOME + "#check"}>Check your home</Pill>
             <Ghost href="#specs">See the specs</Ghost>
           </div>
         </PageHero>
@@ -226,7 +226,7 @@ export function AmbreOnePage() {
 
         <CtaBand title="Will it suit" accent="your home?" text="Three quick questions give you your grant, price and yearly saving. No account and no sales call." />
       </main>
-      <Footer home="index.html" />
+      <Footer home={HOME} />
     </>
   );
 }

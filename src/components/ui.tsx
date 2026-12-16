@@ -143,3 +143,11 @@ export function AmbreMark({ className = "h-5 w-5", door = "#0b1622" }: { classNa
     </svg>
   );
 }
+
+/**
+ * Page links. On Vercel (or any Next.js host) pages live at /grants, /contact and so on.
+ * For a plain static host that needs file names, build with NEXT_PUBLIC_PAGE_EXT=.html
+ */
+const EXT = process.env.NEXT_PUBLIC_PAGE_EXT ?? "";
+export const HOME = EXT ? "index.html" : "./";
+export const page = (name: string) => `${name}${EXT}`;

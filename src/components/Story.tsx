@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, BellRing, CalendarCheck, Check, MessageCircle, PlayCircle, ShieldCheck, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AmbreMark, CountUp, Label, Lines, Photo, Reveal } from "./ui";
+import { AmbreMark, CountUp, Label, Lines, Photo, Reveal, page } from "./ui";
 
 export function Stats() {
   const items = [
@@ -457,15 +457,15 @@ export function FinalCta() {
 }
 
 const footerLinks: Record<string, string> = {
-  "Ambre One": "ambre-one.html",
+  "Ambre One": page("ambre-one"),
   "How it works": "#how",
-  Grants: "grants.html",
+  Grants: page("grants"),
   "Home check": "#check",
   "Install week": "#week",
   Prices: "#price",
   Aftercare: "#care",
-  Contact: "contact.html",
-  Accessibility: "accessibility.html",
+  Contact: page("contact"),
+  Accessibility: page("accessibility"),
 };
 
 export function Footer({ home = "" }: { home?: string }) {

@@ -3,7 +3,7 @@
 import { Contrast, Keyboard, Mail, MousePointerClick, Pause, Phone, ScanText, ZoomIn } from "lucide-react";
 import { Footer } from "./Story";
 import { Nav } from "./Intro";
-import { Label, Lines, Reveal } from "./ui";
+import { Label, Lines, Reveal, HOME, page } from "./ui";
 import { SectionHead, wrap } from "./Sub";
 
 const can = [
@@ -33,7 +33,7 @@ const limits = [
 export function AccessibilityPage({ axe }: { axe: string }) {
   return (
     <>
-      <Nav home="index.html" />
+      <Nav home={HOME} />
       <main>
         <section className="relative overflow-hidden pb-20 pt-32 lg:pb-28 lg:pt-40">
           <div aria-hidden className="pointer-events-none absolute left-1/3 top-0 h-[560px] w-[560px] rounded-full bg-cold/10 blur-[120px]" />
@@ -157,7 +157,7 @@ export function AccessibilityPage({ axe }: { axe: string }) {
                 </span>
                 <span className="text-[14px] opacity-60">Call</span>
               </a>
-              <a href="contact.html" className="flex items-center justify-between rounded-2xl bg-white p-5 text-[19px] transition hover:bg-ink hover:text-paper">
+              <a href={page("contact")} className="flex items-center justify-between rounded-2xl bg-white p-5 text-[19px] transition hover:bg-ink hover:text-paper">
                 <span className="flex items-center gap-4">
                   <Mail className="h-5 w-5 text-[#b4492c]" aria-hidden /> Send us a message
                 </span>
@@ -167,7 +167,7 @@ export function AccessibilityPage({ axe }: { axe: string }) {
           </div>
         </section>
       </main>
-      <Footer home="index.html" />
+      <Footer home={HOME} />
     </>
   );
 }

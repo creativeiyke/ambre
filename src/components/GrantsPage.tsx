@@ -4,7 +4,7 @@ import { BadgeCheck, CalendarClock, Check, FileCheck2, Flame, Home, MapPin, Poun
 import { useState } from "react";
 import { Footer } from "./Story";
 import { Nav } from "./Intro";
-import { Label, LiveNumber, Reveal } from "./ui";
+import { Label, LiveNumber, Reveal, HOME } from "./ui";
 import { CtaBand, Faq, Ghost, PageHero, Pill, SectionHead, wrap } from "./Sub";
 
 const rules = [
@@ -34,7 +34,7 @@ export function GrantsPage() {
   const price = 12600;
   return (
     <>
-      <Nav home="index.html" />
+      <Nav home={HOME} />
       <main>
         <PageHero
           n="—"
@@ -47,7 +47,7 @@ export function GrantsPage() {
           wide
         >
           <div className="flex flex-wrap gap-3">
-            <Pill href="index.html#check">See your grant</Pill>
+            <Pill href={HOME + "#check"}>See your grant</Pill>
             <Ghost href="#rules">Who can get it</Ghost>
           </div>
         </PageHero>
@@ -199,7 +199,7 @@ export function GrantsPage() {
 
         <CtaBand title="See your grant" accent="in two minutes." text="Tell us your postcode, your home and how you heat it now. We show your grant, your price and your saving straight away." />
       </main>
-      <Footer home="index.html" />
+      <Footer home={HOME} />
     </>
   );
 }

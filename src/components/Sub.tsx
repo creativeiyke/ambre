@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { useRef, useState } from "react";
-import { Label, Lines, Photo, Reveal } from "./ui";
+import { Label, Lines, Photo, Reveal, HOME } from "./ui";
 
 export const wrap = "mx-auto w-full max-w-[1760px] px-5 sm:px-10 lg:px-14";
 
@@ -94,7 +94,7 @@ export function CtaBand({ title, accent, text }: { title: string; accent: string
           </h2>
           <div className="flex max-w-[420px] flex-col items-start gap-6">
             <p className="text-[18px] leading-[1.5] text-ink/75">{text}</p>
-            <Pill href="index.html#check" light>
+            <Pill href={HOME + "#check"} light>
               Check your home
             </Pill>
           </div>
